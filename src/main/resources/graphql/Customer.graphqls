@@ -1,0 +1,23 @@
+type Query {
+ #use for fetch all customers
+    customers: [Customer]!
+    #use for fetch single customer by id
+    customerById(id: ID!): Customer
+    #Filter customers by name containing a specific substring
+    customerNameContains(name: String!): [Customer]
+    #Filter customers by age greater than a specific value
+    customerAgeBetween(filter: AgeRangeFilter): [Customer]!
+}
+
+input AgeRangeFilter {
+    minAge: Int!
+    maxAge: Int!
+}
+
+type Customer {
+id:ID!
+name:String
+email:String
+age:Int
+city:String
+}
